@@ -3,6 +3,9 @@ image:
   repository: ghcr.io/tutac/mendtap-landing
   tag: sha-3ef6535
 
+# The privacy policy at mendtap.com/privacy says visits are not logged.
+accessLog: false
+
 ingress:
   hosts:
     - mendtap.com

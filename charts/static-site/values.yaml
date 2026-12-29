@@ -15,6 +15,10 @@ image:
 pullSecret:
   encryptedDockerConfig: ""
 
+# Every request is logged with the visitor's IP address. false keeps those lines from being
+# written at all; error logs still name the address of a request that failed.
+accessLog: true
+
 ingress:
   className: nginx
   clusterIssuer: letsencrypt-prod

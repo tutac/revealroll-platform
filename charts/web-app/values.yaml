@@ -23,6 +23,11 @@ pullSecret:
 # <release>-env: { NAME: ciphertext }.
 sealedEnv: {}
 
+# Or the name of a Secret deployed from secrets/<name>/. Real API keys belong there: the
+# secret scan expects ciphertext in that folder and rejects it here. The pod reads it once,
+# at start, so restart the Deployment after changing it.
+existingEnvSecret: ""
+
 ingress:
   className: nginx
   clusterIssuer: letsencrypt-prod

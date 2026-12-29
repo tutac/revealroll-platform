@@ -22,6 +22,8 @@ spec:
     # One namespace per site moved off Vercel, all rendered by charts/static-site.
     - server: https://kubernetes.default.svc
       namespace: voltset
+    - server: https://kubernetes.default.svc
+      namespace: mendtap-landing
 
   # Empty on purpose. An application workload has no business creating ClusterRoles,
   # CRDs or namespaces. If a chart here ever needs one, that is a signal the thing

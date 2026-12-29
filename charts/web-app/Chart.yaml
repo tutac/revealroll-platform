@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web-app
+description: One small Node server (a Next.js site with an API route, or a plain API).
+type: application
+version: 0.1.0

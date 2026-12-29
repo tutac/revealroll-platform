@@ -109,6 +109,7 @@ the right way to check a change before it goes.
 |------|------|--------------|-------|
 | **Add a new platform component** | `gitops/apps/<name>.yaml` | a new `Application` — that's the whole process | ✅ 07 |
 | **Add or change a static site** | `charts/static-site/sites/<name>.yaml` + `gitops/apps/<name>.yaml` | image tag, hosts, redirects; also its namespace in `gitops/projects/apps.yaml` (decision 015) | ✅ 15 |
+| **Add or change a small Node app** | `charts/web-app/apps/<name>.yaml` + `gitops/apps/<name>.yaml` | same shape as a static site, plus `sealedEnv` | ✅ 15 |
 | The app-of-apps root | `gitops/root-app.yaml` | `Application.spec.source.path: gitops` | ✅ 07 |
 | Which files the root app must NOT apply | `gitops/root-app.yaml` | `directory.exclude` — itself, and `apps/_values/*` | ✅ 07 |
 | What the app is allowed to create | `gitops/projects/apps.yaml` | `namespaceResourceWhitelist` — enumerated, not `*` | ✅ 07 |

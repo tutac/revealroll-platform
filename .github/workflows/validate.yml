@@ -83,13 +83,14 @@ jobs:
             -f charts/revealroll/values-staging.yaml \
             | kubeconform -strict -summary -ignore-missing-schemas -
 
-      - name: Lint and validate every static site
+      - name: Lint and validate every static site and web app
         run: |
           set -euo pipefail
-          for site in charts/static-site/sites/*.yaml; do
-            echo "── ${site}"
-            helm lint charts/static-site -f "$site"
-            helm template "$(basename "$site" .yaml)" charts/static-site -f "$site" \
+          for values in charts/static-site/sites/*.yaml charts/web-app/apps/*.yaml; do
+            chart="$(dirname "$(dirname "$values")")"
+            echo "── ${values}"
+            helm lint "$chart" -f "$values"
+            helm template "$(basename "$values" .yaml)" "$chart" -f "$values" \
               | kubeconform -strict -summary -ignore-missing-schemas -
           done
 

@@ -48,10 +48,16 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.port }}
-          {{- if .Values.sealedEnv }}
+          {{- if or .Values.sealedEnv .Values.existingEnvSecret }}
           envFrom:
+            {{- if .Values.sealedEnv }}
             - secretRef:
                 name: {{ .Release.Name }}-env
+            {{- end }}
+            {{- with .Values.existingEnvSecret }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
           {{- end }}
           # TCP, not HTTP: a slow dependency must not make kubelet restart the app.
           startupProbe:

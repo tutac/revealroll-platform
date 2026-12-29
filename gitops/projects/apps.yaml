@@ -28,6 +28,8 @@ spec:
       namespace: tutaclabs
     - server: https://kubernetes.default.svc
       namespace: mendtap-api
+    - server: https://kubernetes.default.svc
+      namespace: retellish
 
   # Empty on purpose. An application workload has no business creating ClusterRoles,
   # CRDs or namespaces. If a chart here ever needs one, that is a signal the thing

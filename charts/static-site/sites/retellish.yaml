@@ -1,0 +1,19 @@
+# retellish.com — the "closed" page in closed/ of tutac/retellish. The app itself is shut down.
+image:
+  repository: ghcr.io/tutac/retellish-closed
+  tag: sha-1c23e1f
+
+# Old links can carry invite codes and book ids, and nobody needs these logs.
+accessLog: false
+
+ingress:
+  hosts:
+    - retellish.com
+    - www.retellish.com
+
+headers:
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+pullSecret:
+  encryptedDockerConfig: AgDYIQXqn1JJTBkiv09rqK/qqV5YrZdiNH07eD9OV3wlFL2aodSSVGrXaotnBJnkv7RDTb0joaS09VDDmtLPQi3SoYXjt8UFzBwdnXt2BUDZGg3K4lg/OieqyDjr2AbcCjlHbMd5JVRy1RXUdmNEHunfHVIMzoOIMnrvqyoo+S8c9yu8uZTBdGe/AkwEw9QxqpsMUiIw1wF1X95InF1pDbQqZxJfzJbH1CQ1JsghZ6zD/oJXwtzRQ7sr25iJK6A71RhtmkfzITwe5EctcLDGdd5M8waXZfpx8gmLoY0tF70uwMZC3rnju+ri7HGU+V6pPRtZbi63apwsV/gTY/KvR7eucrn333xJDyY+NotFpR3IRmfBTjKQh83uxIV2XMc0bsp5gO7v7URUVEIDqMJ7vAK9zrk/GnOc5fxd+QXSGXnq33w0hnrkQ6i4IKpSToJFg9x3ipCT9Wb3pIeq0bZgiyyu9AgLue877TwUUgGkV3aHgu0xs+S0SN/yz/NjLd96VEIwcYCO9kl8UnMn6NW/gm2vQTCTmzu03/GzKJ/YQZFr4e/nGp8Voorj9c/7Ben5NHg1e/3qf5Jlrs87968imcFPVPcglTGSTP7AhGeEqQHmRoB1dJkvPKa74zP03fX3p7H9f7PDwjG7s5it8E15lLn93VR0TD86Z4bhxexAAFgNrx8VwOe2mW+CehPsrWK+J7w8+PUPIpFfTmkHyYApilzjbn+TA3vf9ebJz99gyJcNYXD1tmWqHRYKgj/PL92lqSh8DvL/6iwMccmpxpnSLWe90w68zDERi3S2zFHp6MqAcWeJ+07E7hDI64ON4LtmTR6kpFeZD3lZuNQoumMY3xXaDWbRQeQjl+diykP5B1JYw4zGiDFBteAXpvcwXPeMdm22JBYLDp3SrrPukAcllNzJXJ9dRLIUBs8QWw==

@@ -57,9 +57,9 @@ resource "helm_release" "ingress_nginx" {
       }
 
       config = {
-        # k3s terminates nothing in front of us, but keep the parsing honest for when
-        # something eventually does.
-        use-forwarded-headers = "true"
+        # Visitors reach these ports directly, so the connection's own address is the real
+        # one. Only turn this on behind a proxy, and then set proxy-real-ip-cidr to it.
+        use-forwarded-headers = "false"
         # Default is 1m and Next.js uploads exceed it. Raise once, here, rather than
         # per-Ingress annotations scattered across charts.
         proxy-body-size = "16m"

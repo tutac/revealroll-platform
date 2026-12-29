@@ -26,6 +26,6 @@ spec:
         - https://stg.revealroll.com
         - https://argocd.stg.revealroll.com
         - https://grafana.stg.revealroll.com
-        - https://voltset.stg.revealroll.com
+        - https://voltset.app
       labels:
         environment: staging

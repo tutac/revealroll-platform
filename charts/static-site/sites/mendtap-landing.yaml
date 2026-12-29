@@ -1,7 +1,7 @@
 # mendtap.com — the landing/ folder of tutac/mendtap.
 image:
   repository: ghcr.io/tutac/mendtap-landing
-  tag: sha-3ef6535
+  tag: sha-79cc204
 
 # The privacy policy at mendtap.com/privacy says visits are not logged.
 accessLog: false

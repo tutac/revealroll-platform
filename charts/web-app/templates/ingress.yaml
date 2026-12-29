@@ -6,6 +6,9 @@ metadata:
     {{- include "web-app.labels" . | nindent 4 }}
   annotations:
     cert-manager.io/cluster-issuer: {{ .Values.ingress.clusterIssuer | quote }}
+    {{- if not .Values.accessLog }}
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    {{- end }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   tls:

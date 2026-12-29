@@ -8,6 +8,9 @@ image:
 
 runAsUser: 1000
 
+# The privacy policy at mendtap.com/privacy says visits are not logged.
+accessLog: false
+
 ingress:
   hosts:
     - api.mendtap.com

@@ -1,0 +1,16 @@
+# mendtap.com — the landing/ folder of tutac/mendtap.
+image:
+  repository: ghcr.io/tutac/mendtap-landing
+  tag: sha-3ef6535
+
+ingress:
+  hosts:
+    - mendtap.com
+    - www.mendtap.com
+
+headers:
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+pullSecret:
+  encryptedDockerConfig: AgDgykfsPdlw9e0c5/YPSyFxdxgzSRmOpmvrp11938OXNVvWGtnlkScYSneB9SCst1heZUXBekXMS5R1rwlwRic2z1FHLU1qNk2ek4qbKMkyqbZiLXKVNN0Qq4jYcrlDnp8cHtQpXtSyXTiLlqIROa8eAOpjsBZXDvdcQB8Ima17ERiOE+GeJJtEKYmlp7GsZpth1q3h+qj+BqL/9mjaUEbG2ao/44zoMt4T54SnTAMQH+J8ChA9tmfEMkrJcHyzkNAPu2QO3mE2hpgRAVC/ltpWH3+y1w35y0NtxgJKTTROKpuU8qYwtxCG3aPCIthjhzYWTAaHbyn2u51/3HdqdeNvfQo/ti1J0KJty5dZLXJg6TRjMZv3I0OAIvvt7Wr1QlLS34k/rXE3rmLvWls9z7GoIh28DUyyqpbCccbSXxBW4SxzRbPdf7FwLdZ6lLpLpFfLR3WMcXxjpLejLbfjEjluIVC6cy4UvHxW68xUMEae9lxqTmP3P+dr8Ogg1N/zShBDl/QXXHpGSQk7ocGK8N4L6u0ETMoLVNLv3TzMlpAMxoBWpr3y8bWNAM2FhVPL4BV+RteTldHPsFdqM3N8skrZtcIHIBzXWMgCpxNunOuCyILios5vgJsi1tCi9YmvyjIN3Tx4ilvFrfzKJW1Qhn9Zp0mkwlw4WYp/FUYDMzxVQPwimMruZ9Z+JU3B0Ktj0W7m/UvmrfNeA5pK9vDMi0wpGRyxX7XIVX1Q+ZjMqjFcPLqjjCUI702j7QrfaJmt9z8xTjP1YpWkyKOy3Q2PZmF8xphA6jXMzg5NSOz0JCILXpWyGdqXRGMsIIyUwGVcEFncZOv23gVrLl7ZNc+RMN9A+q/r8mtI8FnR8qtHLzfHFvUtn2s9vFnlI/+JfrspZpwj6Nfyxdz/jwyUGbfsXOd6C5aokDuALIKbuw==

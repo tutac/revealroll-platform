@@ -19,11 +19,13 @@ spec:
     # like revealroll, just a separate namespace so it can't affect revealroll's deploys.
     - server: https://kubernetes.default.svc
       namespace: social-media-host
-    # One namespace per site moved off Vercel, all rendered by charts/static-site.
+    # One namespace per site moved off Vercel, rendered by charts/static-site or charts/web-app.
     - server: https://kubernetes.default.svc
       namespace: voltset
     - server: https://kubernetes.default.svc
       namespace: mendtap-landing
+    - server: https://kubernetes.default.svc
+      namespace: tutaclabs
 
   # Empty on purpose. An application workload has no business creating ClusterRoles,
   # CRDs or namespaces. If a chart here ever needs one, that is a signal the thing

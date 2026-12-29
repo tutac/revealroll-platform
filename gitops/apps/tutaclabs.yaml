@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tutaclabs
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+
+  source:
+    repoURL: https://github.com/tutac/revealroll-platform.git
+    targetRevision: main
+    path: charts/web-app
+    helm:
+      valueFiles: [apps/tutaclabs.yaml]
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tutaclabs
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    # No CreateNamespace=true: the `apps` project may not create namespaces, so this one
+    # was created by hand, like social-media-host's.
+
+  revisionHistoryLimit: 10

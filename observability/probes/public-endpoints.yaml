@@ -28,5 +28,6 @@ spec:
         - https://grafana.stg.revealroll.com
         - https://voltset.app
         - https://mendtap.com
+        - https://tutaclabs.com
       labels:
         environment: staging

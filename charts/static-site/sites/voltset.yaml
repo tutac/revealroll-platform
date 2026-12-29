@@ -5,8 +5,9 @@ image:
 
 ingress:
   hosts:
-    # Preview address, covered by the wildcard *.stg record. voltset.app joins this list
-    # when its DNS moves here; until then it could not get a certificate.
+    - voltset.app
+    - www.voltset.app
+    # Preview address, covered by the wildcard *.stg record.
     - voltset.stg.revealroll.com
 
 pullSecret:

@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mendtap-api
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+
+  source:
+    repoURL: https://github.com/tutac/revealroll-platform.git
+    targetRevision: main
+    path: charts/web-app
+    helm:
+      valueFiles: [apps/mendtap-api.yaml]
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mendtap-api
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    # No CreateNamespace=true: the `apps` project may not create namespaces, so this one
+    # was created by hand, like social-media-host's.
+
+  revisionHistoryLimit: 10

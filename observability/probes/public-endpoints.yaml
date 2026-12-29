@@ -29,5 +29,6 @@ spec:
         - https://voltset.app
         - https://mendtap.com
         - https://tutaclabs.com
+        - https://api.mendtap.com/healthz
       labels:
         environment: staging

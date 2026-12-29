@@ -79,3 +79,68 @@
   loop_control:
     label: "{{ item.key }}={{ item.value }}"
   become: true
+  tags: [swap]
+
+- name: Allocate the swap file
+  # dd, not fallocate: swapon refuses a file with holes on some filesystems, and the
+  # failure only shows up at the last step. `creates` keeps the second run unchanged.
+  ansible.builtin.command:
+    cmd: dd if=/dev/zero of={{ common_swapfile_path }} bs=1M count={{ common_swapfile_size_mb }} conv=fsync
+    creates: "{{ common_swapfile_path }}"
+  become: true
+  tags: [swap]
+
+- name: Restrict the swap file to root
+  # Swap holds pages of process memory, secrets included.
+  ansible.builtin.file:
+    path: "{{ common_swapfile_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+  become: true
+  tags: [swap]
+
+- name: Check whether the file is already formatted as swap
+  ansible.builtin.command:
+    cmd: blkid -p -s TYPE -o value {{ common_swapfile_path }}
+  register: common_swapfile_type
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  become: true
+  tags: [swap]
+
+- name: Format the swap file
+  ansible.builtin.command:
+    cmd: mkswap {{ common_swapfile_path }}
+  when: common_swapfile_type.stdout != 'swap'
+  changed_when: true
+  become: true
+  tags: [swap]
+
+- name: Mount swap at every boot
+  ansible.posix.mount:
+    path: none
+    src: "{{ common_swapfile_path }}"
+    fstype: swap
+    opts: sw
+    state: present
+  become: true
+  tags: [swap]
+
+- name: Check whether swap is active
+  ansible.builtin.command:
+    cmd: swapon --show=NAME --noheadings
+  register: common_swap_active
+  changed_when: false
+  check_mode: false
+  become: true
+  tags: [swap]
+
+- name: Turn swap on
+  ansible.builtin.command:
+    cmd: swapon {{ common_swapfile_path }}
+  when: common_swapfile_path not in common_swap_active.stdout_lines
+  changed_when: true
+  become: true
+  tags: [swap]

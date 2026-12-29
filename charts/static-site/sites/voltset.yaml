@@ -1,0 +1,13 @@
+# voltset.app — the site/ folder of tutac/workout-app.
+image:
+  repository: ghcr.io/tutac/voltset-site
+  tag: sha-f92a154
+
+ingress:
+  hosts:
+    # Preview address, covered by the wildcard *.stg record. voltset.app joins this list
+    # when its DNS moves here; until then it could not get a certificate.
+    - voltset.stg.revealroll.com
+
+pullSecret:
+  encryptedDockerConfig: AgDosXi7lz/YCR9j7Mj3c5eetIsRq7WM4tEvKoc73372Bj7TNHcY+CuVJzruqxmuOgwGSKPEud3AF5iVeM0J+hGHzA01pLGECn1R+9xh2kzAvuL6/YiJ5xZTH8tnShoyRwJZnrsRHd7pcdF66zRHiaYYY4ca2TbuzEo4rmTZLwKBUAVbjECkj/nO0VsoQMQ0WU1qYZqUecexjoneUFi0Q5RUssak8Zh3uVfii7dcAdnZ3dV7Prh+PHVFuIAMKmA0p9wOtukzzVqYeVcTm2raQ4Ls/FcoMDIFyYvJzJYjQ2vkUIoCVIR31MEQ6WP9Vu+6/lrymj1K0xJpKJzWiufOixQ2oDeTsPlOYMTyh3PDiMbkN40yGVQXdNqP1yxNbiWxU/GaFnfzsYPHfUGk1dshiIT9UQHbQPOItJD3LowN1ycKiNEQXgClYQpjG7EQltlskPPwtfsALQniDhWL1FqeQwdZWnPwKKLrbc0E3nfn/mSc/6JiNO4E60u1wnyXg9fMZ/PbmE6nyPOdiWDDNGPm+bDKgBFBpAqaX/5NGC5lyN2WfNz+zaXU0c2Ljbxfn6QRVkzPVEoG+WnTEkgOsG0gv7D8nhDSfcs3eTYGp2YeEnJAieisx1iOfVyr0v0BKg3Xyd8yb6jdWnZ53ZLzK+Hxg3BYs/BZATCsrtVShHOAKm25MEXvUFvhfmaQm4FZv3cXK/LJDgJrgGDn85dWCa+mPYyo5XohcvW6dNdfCLIBcS85kEjeZ4ZhquLfp1DZc20/0hXsUZMkb+ApmM2TS84iaKmxwn3k0Bdrs+FSoZx43myYlnHmKhXXBUUCR934eZmNSpImNF8o8IkTiHt7Ojnu4xVQ68hECttZcdB8fblivhYNuq7WNZ/F2LcnY552mUYTVviCT71XIpGsoCETL/SzaY2g/QjekkFFaz3QDQ==

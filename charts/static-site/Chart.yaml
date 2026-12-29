@@ -1,0 +1,5 @@
+apiVersion: v2
+name: static-site
+description: One static website (plain HTML or an exported Next.js build) behind nginx.
+type: application
+version: 0.1.0

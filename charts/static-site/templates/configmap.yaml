@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-nginx
+  labels:
+    {{- include "static-site.labels" . | nindent 4 }}
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      root /usr/share/nginx/html;
+      server_tokens off;
+      # nginx sits behind the ingress on another port, so a redirect it built itself would
+      # send visitors to http://host:8080/.
+      absolute_redirect off;
+
+      gzip on;
+      gzip_vary on;
+      gzip_proxied any;
+      gzip_min_length 1024;
+      gzip_types text/css text/plain text/xml application/javascript application/json application/manifest+json application/xml image/svg+xml;
+
+      # Browsers revalidate on each visit, so a deploy shows up at once.
+      add_header Cache-Control $cache_control always;
+      {{- range $name, $value := .Values.headers }}
+      add_header {{ $name }} {{ $value | quote }} always;
+      {{- end }}
+
+      {{- range .Values.redirects }}
+      {{- if hasSuffix "/*" .from }}
+      location ~ ^{{ trimSuffix "/*" .from }}/(.+?)/?$ { return 308 {{ .to }}/$1$is_args$args; }
+      {{- else }}
+      location ~ ^{{ .from }}/?$ { return 308 {{ .to }}$is_args$args; }
+      {{- end }}
+      {{- end }}
+
+      error_page 404 /404.html;
+
+      location / {
+        # /privacy, /privacy/ and /privacy.html are the same page, whether the build wrote
+        # privacy.html or privacy/index.html.
+        rewrite ^(.+)/$ $1 break;
+        try_files $uri $uri.html $uri/index.html =404;
+      }
+    }
+
+    # Next.js puts a content hash in these file names, so they never change.
+    map $uri $cache_control {
+      ~^/_next/static/ "public, max-age=31536000, immutable";
+      default          "public, max-age=0, must-revalidate";
+    }

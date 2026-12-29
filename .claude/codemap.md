@@ -46,6 +46,7 @@ jurisdiction. The plain `<account>.r2.cloudflarestorage.com` returns `AccessDeni
 | Install a package on the host | `ansible/roles/common/tasks/main.yml` | the `apt` task's `loop` | ✅ 02 |
 | Journald / log size caps | `ansible/roles/common/tasks/main.yml` | `SystemMaxUse`, `SystemMaxFileSize` | ✅ 02 |
 | **Set a kernel sysctl** | `ansible/roles/common/defaults/main.yml` | `common_sysctl_settings` → `/etc/sysctl.d/99-ansible.conf`. `vm.max_map_count` is SonarQube's Elasticsearch; the chart's privileged initContainer is disabled because of it | ✅ 14 |
+| Swap size, or remove swap | `ansible/roles/common/defaults/main.yml` | `common_swapfile_size_mb`; apply alone with `--tags swap` | ✅ 15 |
 | fail2ban tuning, unban an IP | `ansible/roles/fail2ban/templates/jail.local.j2` | `maxretry`, `bantime`, `ignoreip` | ✅ 02 |
 | **Change the k3s version** | `ansible/roles/k3s-server/defaults/main.yml` | `k3s_version` — bump, then `site.yml` | ✅ 03 |
 | **Change a k3s runtime flag** | `ansible/roles/k3s-server/templates/config.yaml.j2` | flags live in `/etc/rancher/k3s/config.yaml`, not the systemd unit — a change is a diff + restart, not a reinstall | ✅ 03 |
@@ -107,6 +108,7 @@ the right way to check a change before it goes.
 | What | File | Symbol / key | Stage |
 |------|------|--------------|-------|
 | **Add a new platform component** | `gitops/apps/<name>.yaml` | a new `Application` — that's the whole process | ✅ 07 |
+| **Add or change a static site** | `charts/static-site/sites/<name>.yaml` + `gitops/apps/<name>.yaml` | image tag, hosts, redirects; also its namespace in `gitops/projects/apps.yaml` (decision 015) | ✅ 15 |
 | The app-of-apps root | `gitops/root-app.yaml` | `Application.spec.source.path: gitops` | ✅ 07 |
 | Which files the root app must NOT apply | `gitops/root-app.yaml` | `directory.exclude` — itself, and `apps/_values/*` | ✅ 07 |
 | What the app is allowed to create | `gitops/projects/apps.yaml` | `namespaceResourceWhitelist` — enumerated, not `*` | ✅ 07 |

@@ -31,3 +31,15 @@ common_sysctl_settings:
   vm.max_map_count: 524288
   # Same reason: the search process opens far more file descriptors than the default.
   fs.file-max: 131072
+  # Swap is the shock absorber, not extra RAM. At the default of 60 the kernel would page
+  # out idle workloads just to grow the disk cache; at 10 it waits for real pressure.
+  vm.swappiness: 10
+
+# One bad minute should slow this host down, not take every site with it: without swap,
+# running out of memory means the kernel picks a process and kills it.
+#
+# k3s starts kubelet with failSwapOn=false, and its default swap behaviour keeps pods out of
+# swap, so this protects the host processes (k3s-server first) and pod limits still mean
+# what they say.
+common_swapfile_path: /swapfile
+common_swapfile_size_mb: 4096

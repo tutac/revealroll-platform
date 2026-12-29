@@ -477,6 +477,36 @@ own PostgreSQL as plain manifests, gating the image build in `tutac/revealroll`.
 
 ---
 
+## 015 — Static sites move here from Vercel, all from one chart
+
+**Date:** 2026-12-29
+**Status:** accepted
+
+**Context:** Vercel costs a flat $20 a month while this node, already paid for, has about 3 GB
+of memory free. Voltset, MendTap, PopQueen, TutacLabs and finally RevealRoll itself are moving
+here, so this cluster stops being staging only.
+
+**Decision:** one chart, `charts/static-site`, with a file per site under `sites/`, a namespace
+per site, and an image built in each site's own repository. A new site answers on
+`<name>.stg.revealroll.com` first; its real domain is added when DNS moves.
+
+**Alternatives considered:**
+- *A free static host (Cloudflare Pages)* — a CDN and no maintenance. Rejected to keep every
+  app, its logs and its monitoring in one place.
+- *A `hostPath` folder, like social-media-host* — no image to build, but the content would live
+  outside Git and rollback would mean copying files back by hand.
+- *A chart per site* — the same six templates copied four times.
+
+**Consequences:**
+- One node is now a shared failure domain for real sites, not only for practice. Alerting that
+  reaches a person, and a check from outside the node, stop being optional.
+- The tag in `sites/<name>.yaml` is bumped by hand for now. These sites change rarely.
+- The GHCR pull credential is sealed once per namespace, so rotating it means re-sealing each.
+- Swap was added to the host the same day (`roles/common`), to absorb a spike instead of
+  letting the kernel kill a process.
+
+---
+
 ## Template for new entries
 
 ```markdown

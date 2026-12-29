@@ -83,6 +83,16 @@ jobs:
             -f charts/revealroll/values-staging.yaml \
             | kubeconform -strict -summary -ignore-missing-schemas -
 
+      - name: Lint and validate every static site
+        run: |
+          set -euo pipefail
+          for site in charts/static-site/sites/*.yaml; do
+            echo "── ${site}"
+            helm lint charts/static-site -f "$site"
+            helm template "$(basename "$site" .yaml)" charts/static-site -f "$site" \
+              | kubeconform -strict -summary -ignore-missing-schemas -
+          done
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest

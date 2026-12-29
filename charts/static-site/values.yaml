@@ -1,0 +1,37 @@
+# Defaults shared by every static site. One file per site lives in sites/<name>.yaml and
+# holds only what differs; the matching Application in gitops/apps/ points at it.
+
+# One replica: a restart costs seconds, and these sites share a single node anyway.
+replicaCount: 1
+
+image:
+  repository: ""
+  # Always sha-<commit>, never a moving tag. Rollback is `git revert` of the bump.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# The .dockerconfigjson of a GHCR pull credential, sealed for this site's own namespace.
+# Ciphertext only: a SealedSecret opens in the namespace it was sealed for and nowhere else.
+pullSecret:
+  encryptedDockerConfig: ""
+
+ingress:
+  className: nginx
+  clusterIssuer: letsencrypt-prod
+  # Each host gets its own certificate, so a domain whose DNS has not moved yet cannot hold
+  # up the certificate of one that has.
+  hosts: []
+
+# Permanent redirects: { from: /old, to: /new }. A `from` ending in /* carries the rest of
+# the path over to `to`.
+redirects: []
+
+# Extra response headers, as a map.
+headers: {}
+
+resources:
+  requests:
+    cpu: 5m
+    memory: 16Mi
+  limits:
+    memory: 64Mi

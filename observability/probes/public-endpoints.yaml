@@ -11,7 +11,7 @@ metadata:
 spec:
   jobName: blackbox-http
   # 30s is the app's tolerance for "how long may we be down before a graph shows it".
-  # Faster costs nothing here (three targets), and detection time was the whole failing
+  # Faster costs nothing here (a handful of targets), and detection time was the whole failing
   # in the 2026-08-17 outage.
   interval: 30s
   scrapeTimeout: 15s
@@ -26,5 +26,6 @@ spec:
         - https://stg.revealroll.com
         - https://argocd.stg.revealroll.com
         - https://grafana.stg.revealroll.com
+        - https://voltset.stg.revealroll.com
       labels:
         environment: staging

@@ -1,0 +1,20 @@
+# api.mendtap.com — backend/ in tutac/mendtap, the service the iPhone keyboard calls.
+#
+# One replica only: usage limits are counted in memory, so a second would double them and
+# a restart resets them.
+image:
+  repository: ghcr.io/tutac/mendtap-api
+  tag: sha-6ef85c7
+
+runAsUser: 1000
+
+ingress:
+  hosts:
+    - api.mendtap.com
+
+sealedEnv:
+  # "true": the rewrite styles need MendTap Pro, as on Vercel.
+  PRO_GATED_STYLES: AgBAK3LH6NVb8wk5++MjRJWKYQELx2zrFMjXztb6YZGQn/cxU+kBTQx/0AtCdmP5vZNA24NYZUEoBHyT3K83pYyKnjp3H2t4tORmmhHCE1j+GPJH87TfHUp8f3eDYwiWTQnspewO8+acSbhX/mBwr08whRD9hbHtvk/yYI9C7l5QzWYf/VSV3u0C+KMTp78jGhF1p0537WddyVet+yuBGd+IC9R4rRkWZqdcMNvDJldY/+fZgHRJD0MXtGc1sWQdSNmxbj/4QC5qS6FgLHon6vkYxeZJBt21IulSuCBlwnmFhIaQWYSjwcdogPz7NODC5aU9N8jaRJvYWjwBhOE/5VL9wTMEhifMK9EqprfyJuJOyKGT6HQN6/CYTxUeyZWgOWNa+JXXLhRZ+W94L+zDi/f7g4H+aqbiqTwMSl18YTfBuuG7fjKKacd2Ywe0XLdhjbV04rn3lXFV9+PsT6WxTKxDvxYkxgHfLNd62Y+C5KBmtVp6dmSnrxvtiJcPuLp0KIh5BnaQRP/lAe5pBQ1GkRUCUrypl9WwlCgMLVDtk+wrFFbMZCgnQ5P9IRop0xP8lvl79R58e3B+Q6fxCondJzlZhn5G4IW7Tc2xfO2iLnoM+MFNeVjVAMs/A7Cua1M8hWuHtGEWXLk2z8JAitqzjwtpsYZ4w+uUCukrAfuyxx3KKjLOSrvxjIBYOqPLjLL5MXlT3ZQv
+
+pullSecret:
+  encryptedDockerConfig: AgBVFOO11vUn1TRUIZckBdNtEan/Emh1N4KXEqYgmGo+PL44XKmTj9aFgV9PjGDLKy6YbNy8vO+cbkDNl0rrSv/DFVRYT0+AZ8ArGY2BwgXScR0+WKV4KoaIEC7ARN+kOI5p/o50du7cdcPGLRjHM911MFQ7d31BBr9NaoJDes12DwsSjM/49CG3XJCe1r2H3tulEPFJ9Q04McP3yZ95VxCF9DFoOZGkeRsPc+7vh0VP8D+UFk4vbJpJcETQencpOaZnb3nZQ9D/h4ojoie0WRBrCls0VLQu1qG1wWxSMDuY0LilCNKz5+aZmpdZP0uLfSJAX5t0gWK18QQiEYKJLKz6xLXxOPmhgNdSQse+Uf0tjAJWJXuW6Ok0aETSsgMVrRv688MtYgSgJI5YTrPAsux43v3+USvOstADtP4vudM2JDLrUiDIjpRHda1jF61kyTJJKe6CX7UogviumeW8X9c5iwrL8UoNiy+D62uNPFdWuQHdNfLKW8Ytl/qiCHnNl+eVnXlBLUXfNtbG1Xm59Wvf93rX4/8VPyfDCpkvoeiC2q0c+i9GpmUXa5EhDAmwKu/B/UvGg4xdsan5DGC2L+kWWnDDLXZrNdkX7KBRoKwLjvbKBSppRJ2cal4nAsOY+RdTet9oYUezXPo/OB0cgB1/aIZBF+/KTVbTXo7Wg5+xF23V31XSmjnDNcR/SV8aupK5N2THrxltJH6t7H9x264hd/0EGecDUVt2traCvV9LbAKmYC4I0J51H9vJQ/qzaqZJyqZGLb6SagAAJtGUhMZYuUQm/IVvnlTlzuSRv4uTAx7C7TXs4cKj2TYdcQf/jp98s3xg0T4TdoV6NYKlvs5nlGtQDshNTV7JhfzGomGJX4X+iAQeqv9ug4ih0ZFF383gdHI/SG/JJlVx16XwxBGciF8IW1F6Lb9YHA==

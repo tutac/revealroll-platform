@@ -1,7 +1,7 @@
 # tutaclabs.com — tutac/tutaclabs-site. The site redirects www to the apex by itself.
 image:
   repository: ghcr.io/tutac/tutaclabs-site
-  tag: sha-09c0c59
+  tag: sha-e670109
 
 ingress:
   hosts:
